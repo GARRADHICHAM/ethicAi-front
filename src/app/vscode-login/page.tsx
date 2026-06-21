@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { initializeApp, getApps, getApp } from "firebase/app";
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
-  setPersistence,
-  browserLocalPersistence,
+  signInWithRedirect,
+  getRedirectResult,
+  type User,
 } from "firebase/auth";
 
 /* ────────────────────────────────────────────────────────────────────
@@ -37,27 +38,66 @@ export default function VscodeLogin() {
   const [error, setError] = useState("");
   const [redirectUrl, setRedirectUrl] = useState("");
 
+  // Build the vscode:// deep link and hand the token back to the extension.
+  async function completeSignIn(user: User) {
+    const token = await user.getIdToken();
+    const email = user.email ?? "";
+    const url = `${EXTENSION_URI}?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`;
+    setRedirectUrl(url);
+    setStatus("redirecting");
+    window.location.href = url;
+  }
+
+  function toMessage(err: unknown): string {
+    return err && typeof err === "object" && "message" in err
+      ? String((err as { message: unknown }).message)
+      : "Sign-in failed. Please try again.";
+  }
+
+  // If the user came back from a full-page redirect sign-in, finish the flow.
+  useEffect(() => {
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          completeSignIn(res.user);
+        }
+      })
+      .catch((err) => {
+        setError(toMessage(err));
+        setStatus("error");
+      });
+  }, []);
+
   async function handleSignIn() {
     setStatus("signing");
     setError("");
     try {
-      await setPersistence(auth, browserLocalPersistence);
+      // signInWithPopup MUST be the first async call after the click so the
+      // browser keeps the user-gesture context and doesn't block the popup.
       const cred = await signInWithPopup(auth, googleProvider);
-      const token = await cred.user.getIdToken();
-      const email = cred.user.email ?? "";
-
-      const url = `${EXTENSION_URI}?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`;
-      setRedirectUrl(url);
-      setStatus("redirecting");
-
-      // Hand the token back to the VS Code extension via the custom URI scheme.
-      window.location.href = url;
+      await completeSignIn(cred.user);
     } catch (err: unknown) {
-      const message =
-        err && typeof err === "object" && "message" in err
-          ? String((err as { message: unknown }).message)
-          : "Sign-in failed. Please try again.";
-      setError(message);
+      const code =
+        err && typeof err === "object" && "code" in err
+          ? String((err as { code: unknown }).code)
+          : "";
+      // Popup blocked or dismissed → fall back to a full-page redirect,
+      // which browsers never block. getRedirectResult (above) finishes it.
+      if (
+        code === "auth/popup-blocked" ||
+        code === "auth/cancelled-popup-request" ||
+        code === "auth/popup-closed-by-user"
+      ) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (e) {
+          setError(toMessage(e));
+          setStatus("error");
+          return;
+        }
+      }
+      setError(toMessage(err));
       setStatus("error");
     }
   }
