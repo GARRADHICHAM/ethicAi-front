@@ -3,6 +3,10 @@
 import { useEffect, useState } from "react";
 import Reveal from "@/components/Reveal";
 
+// The extension's Marketplace listing — every "Install" CTA on this page
+// sends visitors straight there.
+const MARKETPLACE_URL = "https://marketplace.visualstudio.com/items?itemName=EthicAiLab.ethicai";
+
 /* ──────────────────────────────────────────────────────────────────
    Icons
 ─────────────────────────────────────────────────────────────────── */
@@ -57,20 +61,20 @@ function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-violet-600 grid place-items-center text-white shadow-lg shadow-violet-600/30">
-            <Shield className="w-5 h-5" />
-          </div>
+          <img src="/logo.png" alt="EthicAI" className="w-8 h-8 rounded-lg shadow-lg shadow-violet-600/30" />
           <span className="font-semibold text-[17px] tracking-tight text-gray-900">EthicAI</span>
           <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-violet-100 text-violet-700 rounded-md">v0.2</span>
         </a>
         <div className="hidden md:flex items-center gap-9 text-[13.5px] font-medium text-gray-600">
           <a href="#features" className="hover:text-violet-600 transition-colors">Fonctionnalités</a>
           <a href="#how" className="hover:text-violet-600 transition-colors">Démo</a>
-          <a href="#pricing" className="hover:text-violet-600 transition-colors">Tarifs</a>
+          <a href="#install" className="hover:text-violet-600 transition-colors">Installation</a>
           <a href="#aiact" className="hover:text-violet-600 transition-colors">EU AI Act</a>
         </div>
         <a
-          href="#pricing"
+          href={MARKETPLACE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group inline-flex items-center gap-1.5 px-4 py-2 bg-gray-900 text-white text-[13.5px] font-medium rounded-lg hover:bg-violet-600 transition-colors duration-300"
         >
           Installer
@@ -214,7 +218,7 @@ function Hero() {
 
           <Reveal delay={240}>
             <div className="mt-9 flex flex-col sm:flex-row gap-3.5">
-              <a href="#pricing" className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 font-semibold rounded-xl hover:bg-violet-50 transition-colors shadow-lg shadow-black/20">
+              <a href={MARKETPLACE_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 font-semibold rounded-xl hover:bg-violet-50 transition-colors shadow-lg shadow-black/20">
                 Installer gratuitement
                 <Arrow className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
@@ -519,92 +523,59 @@ function AIAct() {
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Pricing
+   Pricing — 100% free, no tiers
 ─────────────────────────────────────────────────────────────────── */
 function Pricing() {
-  const [annual, setAnnual] = useState(false);
-  const tiers = [
-    {
-      name: "Gratuit", price: "0€", period: "pour toujours",
-      desc: "Pour les développeurs individuels",
-      cta: "Installer maintenant", style: "border border-gray-200 text-gray-900 hover:border-violet-300 hover:bg-violet-50",
-      highlight: false,
-      features: ["Extension VS Code complète", "Audit illimité en local", "Biais, SHAP, robustesse", "Rapport JSON exportable", "Score éthique 0–100", "Multi-classe + PyTorch / TF"],
-      missing: ["Rapport PDF pro", "Suggestions de correction", "Dashboard équipe"],
-    },
-    {
-      name: "Pro", price: annual ? "290€" : "29€", period: annual ? "/ an / dev" : "/ mois / dev",
-      desc: "Pour les équipes data qui livrent en prod",
-      cta: "Démarrer Pro", style: "bg-violet-600 text-white hover:bg-violet-500 shadow-lg shadow-violet-600/30",
-      highlight: true, badge: "Le plus populaire",
-      features: ["Tout du plan Gratuit", "Rapport PDF professionnel", "Suggestions de correction", "Historique des audits", "Dashboard équipe VS Code", "Export certification AI Act", "Support prioritaire"],
-      missing: ["API REST", "CI/CD", "SLA dédié"],
-    },
-    {
-      name: "Enterprise", price: annual ? "2 990€" : "299€", period: annual ? "/ an / org" : "/ mois / org",
-      desc: "Pour la gouvernance à l'échelle",
-      cta: "Contacter l'équipe", style: "border border-gray-200 text-gray-900 hover:border-gray-900 hover:bg-gray-900 hover:text-white",
-      highlight: false,
-      features: ["Tout du plan Pro", "Intégration CI/CD", "API REST", "Dashboard web org", "Déploiement on-premise", "SLA dédié + support", "Onboarding personnalisé"],
-      missing: [],
-    },
+  const features = [
+    "Extension VS Code complète",
+    "Audit illimité en local",
+    "Biais, SHAP, robustesse",
+    "Rapport PDF & JSON exportable",
+    "Score éthique 0–100",
+    "Multi-classe + PyTorch / TF",
+    "Historique des audits",
+    "Checklist EU AI Act",
   ];
 
   return (
-    <section id="pricing" className="py-28 px-6 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
+    <section id="install" className="py-28 px-6 bg-gray-50">
+      <div className="max-w-3xl mx-auto">
         <Reveal className="text-center mb-12">
-          <p className="text-violet-600 font-semibold text-[13px] uppercase tracking-[0.18em] mb-4">Tarifs</p>
-          <h2 className="text-4xl md:text-[2.75rem] font-bold tracking-tight text-gray-900">Simple et transparent</h2>
-          <p className="mt-5 text-lg text-gray-500">Commencez gratuitement. Passez Pro quand vous avez besoin des rapports.</p>
+          <p className="text-violet-600 font-semibold text-[13px] uppercase tracking-[0.18em] mb-4">Installation</p>
+          <h2 className="text-4xl md:text-[2.75rem] font-bold tracking-tight text-gray-900">100% gratuit</h2>
+          <p className="mt-5 text-lg text-gray-500">Toutes les fonctionnalités, sans carte bancaire, pour toujours.</p>
         </Reveal>
 
-        <Reveal className="flex justify-center mb-14">
-          <div className="inline-flex items-center bg-white border border-gray-200 rounded-xl p-1.5 shadow-sm">
-            <button onClick={() => setAnnual(false)} className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${!annual ? "bg-violet-600 text-white shadow" : "text-gray-600 hover:text-gray-900"}`}>Mensuel</button>
-            <button onClick={() => setAnnual(true)} className={`px-5 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${annual ? "bg-violet-600 text-white shadow" : "text-gray-600 hover:text-gray-900"}`}>
-              Annuel <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] rounded-full">-17%</span>
-            </button>
+        <Reveal>
+          <div className="relative rounded-3xl p-10 flex flex-col items-center text-center bg-white border-2 border-violet-600 shadow-2xl shadow-violet-200/60">
+            <div className="text-[12px] font-semibold text-gray-500 uppercase tracking-[0.15em] mb-3">Gratuit</div>
+            <div className="flex items-end gap-1.5 mb-3">
+              <span className="text-[3.5rem] leading-none font-bold text-gray-900 tracking-tight">0€</span>
+              <span className="text-gray-400 text-sm mb-2">pour toujours</span>
+            </div>
+            <p className="text-sm text-gray-500 mb-8 max-w-sm">Pour les développeurs individuels comme pour les équipes data.</p>
+
+            <a
+              href={MARKETPLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 w-full max-w-xs py-3.5 rounded-xl font-semibold text-sm mb-8 bg-violet-600 text-white hover:bg-violet-500 shadow-lg shadow-violet-600/30 transition-colors"
+            >
+              Installer maintenant <Arrow className="w-4 h-4" />
+            </a>
+
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-left w-full">
+              {features.map((f) => (
+                <li key={f} className="flex gap-2.5 text-sm text-gray-700">
+                  <span className="text-violet-600 mt-0.5 shrink-0"><Check className="w-4 h-4" /></span>{f}
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-6 items-start">
-          {tiers.map((t, i) => (
-            <Reveal key={t.name} delay={i * 100}>
-              <div className={`relative rounded-3xl p-8 flex flex-col bg-white transition-transform duration-300 ${t.highlight ? "border-2 border-violet-600 shadow-2xl shadow-violet-200/60 md:-translate-y-3" : "border border-gray-200"}`}>
-                {t.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-violet-600 text-white text-[11px] font-semibold rounded-full shadow-lg shadow-violet-600/30">{t.badge}</div>
-                )}
-                <div className="mb-6">
-                  <div className="text-[12px] font-semibold text-gray-500 uppercase tracking-[0.15em] mb-3">{t.name}</div>
-                  <div className="flex items-end gap-1.5">
-                    <span className="text-[2.75rem] leading-none font-bold text-gray-900 tracking-tight">{t.price}</span>
-                    <span className="text-gray-400 text-sm mb-1.5">{t.period}</span>
-                  </div>
-                  <p className="mt-3 text-sm text-gray-500">{t.desc}</p>
-                </div>
-
-                <a href={t.name === "Enterprise" ? "mailto:hichamgarrad403@gmail.com" : "#"} className={`block text-center py-3 rounded-xl font-semibold text-sm mb-8 transition-colors duration-300 ${t.style}`}>{t.cta}</a>
-
-                <ul className="space-y-3">
-                  {t.features.map((f) => (
-                    <li key={f} className="flex gap-2.5 text-sm text-gray-700">
-                      <span className="text-violet-600 mt-0.5 shrink-0"><Check className="w-4 h-4" /></span>{f}
-                    </li>
-                  ))}
-                  {t.missing.map((f) => (
-                    <li key={f} className="flex gap-2.5 text-sm text-gray-300">
-                      <span className="mt-0.5 shrink-0"><Cross className="w-4 h-4" /></span>{f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
         <Reveal className="text-center mt-10">
-          <p className="text-sm text-gray-400">Toutes les données restent sur votre machine. Aucune carte bancaire requise pour le plan Gratuit.</p>
+          <p className="text-sm text-gray-400">Toutes les données restent sur votre machine. Aucune carte bancaire requise.</p>
         </Reveal>
       </div>
     </section>
@@ -616,7 +587,7 @@ function Pricing() {
 ─────────────────────────────────────────────────────────────────── */
 function Comparison() {
   const rows = [
-    ["Prix", "Freemium", "50k€+/an", "50–200k€/audit", "Gratuit"],
+    ["Prix", "Gratuit", "50k€+/an", "50–200k€/audit", "Gratuit"],
     ["Vitesse", "30 secondes", "Jours", "Mois", "Immédiat"],
     ["Données locales", "y", "n", "y", "n"],
     ["Intégration IDE", "y", "n", "n", "n"],
@@ -680,7 +651,7 @@ function CTA() {
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-5">Votre modèle est-il prêt pour l&apos;AI Act ?</h2>
             <p className="text-zinc-400 text-lg mb-10">Auditez-le en 30 secondes. Gratuitement. Sans envoyer vos données nulle part.</p>
             <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
-              <a href="#pricing" className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 font-semibold rounded-xl hover:bg-violet-50 transition-colors">
+              <a href={MARKETPLACE_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-gray-900 font-semibold rounded-xl hover:bg-violet-50 transition-colors">
                 Installer — Gratuit <Arrow className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </a>
               <a href="mailto:hichamgarrad403@gmail.com" className="inline-flex items-center justify-center px-7 py-3.5 border border-white/15 text-white font-medium rounded-xl hover:bg-white/5 transition-colors">
@@ -704,7 +675,7 @@ function Footer() {
         <div className="flex flex-col md:flex-row justify-between gap-10 mb-12">
           <div className="max-w-xs">
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-violet-600 grid place-items-center text-white"><Shield className="w-5 h-5" /></div>
+              <img src="/logo.png" alt="EthicAI" className="w-8 h-8 rounded-lg" />
               <span className="font-semibold text-lg text-gray-900">EthicAI</span>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed">L&apos;audit éthique de l&apos;IA pour tout développeur. Depuis VS Code, en 30 secondes, 100% local.</p>
@@ -714,7 +685,7 @@ function Footer() {
               <div className="font-semibold text-gray-900 mb-4">Produit</div>
               <ul className="space-y-2.5 text-gray-500">
                 <li><a href="#features" className="hover:text-violet-600 transition-colors">Fonctionnalités</a></li>
-                <li><a href="#pricing" className="hover:text-violet-600 transition-colors">Tarifs</a></li>
+                <li><a href="#install" className="hover:text-violet-600 transition-colors">Installation</a></li>
                 <li><a href="#aiact" className="hover:text-violet-600 transition-colors">EU AI Act</a></li>
               </ul>
             </div>
