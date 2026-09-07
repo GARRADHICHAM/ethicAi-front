@@ -33,6 +33,18 @@ export default function VscodeLogin() {
   const [redirectUrl, setRedirectUrl] = useState("");
 
   function toMessage(err: unknown): string {
+    const code =
+      err && typeof err === "object" && "code" in err
+        ? String((err as { code: unknown }).code)
+        : "";
+    // Friendlier copy for the cases users actually hit, instead of the raw
+    // Firebase error string.
+    if (code === "auth/popup-blocked") {
+      return "Your browser blocked the sign-in popup. Please allow popups for this site (usually an icon in the address bar) and click “Sign in with Google” again.";
+    }
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      return "Sign-in was cancelled. Click “Sign in with Google” to try again.";
+    }
     return err && typeof err === "object" && "message" in err
       ? String((err as { message: unknown }).message)
       : "Sign-in failed. Please try again.";
