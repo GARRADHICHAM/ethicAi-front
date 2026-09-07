@@ -17,8 +17,8 @@ const firebaseConfig = {
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
 };
 
-// The VS Code extension identity is `${publisher}.${name}` → ethicai.ethicai
-const EXTENSION_URI = "vscode://ethicai.ethicai/auth";
+// The VS Code extension identity is `${publisher}.${name}` → EthicAiLab.ethicai
+const EXTENSION_URI = "vscode://EthicAiLab.ethicai/auth";
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
